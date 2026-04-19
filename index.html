@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhoneBot AI | Smart Mobile Recommendations</title>
+    <meta name="description" content="Discover your next smartphone with PhoneBot AI. Personalized mobile recommendations based on your budget, needs, and lifestyle.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.5);
+            --secondary: #10b981;
+            --bg-dark: #020617;
+            --card-bg: rgba(15, 23, 42, 0.7);
+            --text-main: #f8fafc;
+            --text-slate: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Animated Background Elements */
+        .bg-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(60px);
+            opacity: 0.4;
+        }
+        .glow-1 { top: -100px; right: -100px; }
+        .glow-2 { bottom: -100px; left: -100px; }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-slate);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--accent-gradient);
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            color: white !important;
+            font-weight: 600;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+            padding: 8rem 8% 4rem;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1.2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 50px;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4.5rem;
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content h1 span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-slate);
+            margin-bottom: 3rem;
+            max-width: 550px;
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .main-img-wrapper {
+            position: relative;
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        .main-img-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .card-1 { top: 20%; left: -20px; }
+        .card-2 { bottom: 10%; right: -20px; }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-25px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Features Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 0 8%;
+        }
+
+        .section-title h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            color: var(--text-slate);
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            padding: 0 8% 8rem;
+        }
+
+        .feature-item {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .feature-item:hover {
+            border-color: var(--primary);
+            background: rgba(15, 23, 42, 0.9);
+            transform: translateY(-10px);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: var(--accent-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        /* Popular recommendations section */
+        .trending {
+            padding: 5rem 8%;
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .phone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .phone-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .phone-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .phone-img {
+            height: 200px;
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .phone-info {
+            padding: 1.5rem;
+        }
+
+        .phone-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .phone-info h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .specs {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-slate);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Dialogflow Styling */
+        df-messenger {
+            --df-messenger-btn-floating-icon-color: #ffffff;
+            --df-messenger-button-titlebar-color: #0f172a;
+            --df-messenger-button-titlebar-font-color: #ffffff;
+            --df-messenger-chat-background-color: #0f172a;
+            --df-messenger-font-color: #f8fafc;
+            --df-messenger-user-message: #3b82f6;
+            --df-messenger-bot-message: #1e293b;
+            --df-messenger-input-box-color: #1e293b;
+            --df-messenger-input-placeholder-font-color: #94a3b8;
+            --df-messenger-font-family: 'Plus Jakarta Sans', sans-serif;
+            --df-messenger-chat-border-radius: 20px;
+            --df-messenger-primary-color: #3b82f6;
+            --df-messenger-chat-window-height: 500px;
+            --df-messenger-chat-window-width: 370px;
+        }
+
+        df-messenger-chat-bubble {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Footer */
+        footer {
+            padding: 5rem 8% 2rem;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 5rem;
+        }
+
+        .footer-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            display: block;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .social-links a {
+            color: var(--text-slate);
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover { color: var(--primary); }
+
+        .copyright {
+            color: var(--text-slate);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .hero-content h1 { font-size: 3.5rem; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 1rem 5%; }
+            .nav-links { display: none; }
+            .hero { flex-direction: column; text-align: center; padding-top: 8rem; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-content p { margin: 0 auto 2.5rem; }
+            .cta-btns { justify-content: center; flex-direction: column; }
+            .features-grid { grid-template-columns: 1fr; }
+            .hero-image { order: -1; width: 100%; max-width: 400px; margin: 0 auto; }
+            .section-title h2 { font-size: 2.2rem; }
+            .card-1 { left: 0; }
+            .card-2 { right: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-robot"></i> PhoneBot AI
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#features">How it Works</a>
+            <a href="#trending">Top Picks</a>
+            <a href="https://github.com/yourusername/chatbot" target="_blank">Docs</a>
+            <a href="#" class="nav-cta" onclick="openChat()">Try AI Chat</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="badge">v2.0 AI Powered Recommendations</span>
+                <h1>Find The <span>Smartest</span> Phone For You.</h1>
+                <p>Quit browsing through endless specs. Get a curated list of mobile phones that perfectly match your budget and needs, powered by our advanced AI matching engine.</p>
+                <div class="cta-btns">
+                    <button class="btn btn-primary" onclick="startChat('Help me find a phone')">
+                        <i class="fas fa-message"></i> Get Recommendations
+                    </button>
+                    <button class="btn btn-outline" onclick="document.getElementById('features').scrollIntoView()">
+                        Explore Features
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="main-img-wrapper">
+                    <img src="./ai_phone_hero_1776574649643.png" alt="AI Phone Showcase">
+                    
+                    <div class="floating-card card-1">
+                        <div style="background: #10b981; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.9rem;">Match Found</div>
+                            <div style="font-size: 0.7rem; color: var(--text-slate);">98% Compatibility</div>
+                        </div>
+                    </div>
+
+                    <div class="floating-card card-2">
+                        <div style="background: #3b82f6; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.9rem;">AI Spec Analysis</div>
+                            <div style="font-size: 0.7rem; color: var(--text-slate);">Instant comparison</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features">
+            <div class="section-title">
+                <h2>Why Use PhoneBot AI?</h2>
+                <p>We analyze thousands of data points to ensure you get the right device.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="icon-box"><i class="fas fa-brain"></i></div>
+                    <h3>Deep Analysis</h3>
+                    <p>Our AI compares camera quality, battery life, and processing power against your specific usage patterns.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box"><i class="fas fa-coins"></i></div>
+                    <h3>Value Focus</h3>
+                    <p>Never overpay for features you don't need. We find the "sweet spot" within your specified budget.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Bias Free</h3>
+                    <p>Unlike store assistants, our recommendations are 100% data-driven and objective for your benefit.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Section -->
+        <section id="trending" class="trending">
+            <div class="section-title">
+                <h2>Trending in 2024</h2>
+                <p>Most requested devices by our community members this month.</p>
+            </div>
+            <div class="phone-grid">
+                <!-- Phone Card 1 -->
+                <div class="phone-card">
+                    <div class="phone-img"><i class="fab fa-apple"></i></div>
+                    <div class="phone-info">
+                        <span class="phone-tag">Best Premium</span>
+                        <h4>iPhone 15 Pro Max</h4>
+                        <div class="specs">
+                            <span><i class="fas fa-microchip"></i> A17 Pro</span>
+                            <span><i class="fas fa-camera"></i> 48MP</span>
+                        </div>
+                        <button class="btn btn-outline" style="width: 100%; padding: 0.8rem;" onclick="startChat('Tell me about iPhone 15 Pro Max')">Review Details</button>
+                    </div>
+                </div>
+                <!-- Phone Card 2 -->
+                <div class="phone-card">
+                    <div class="phone-img"><i class="fab fa-android"></i></div>
+                    <div class="phone-info">
+                        <span class="phone-tag">Best Value</span>
+                        <h4>Pixel 8 Pro</h4>
+                        <div class="specs">
+                            <span><i class="fas fa-microchip"></i> G3 Tensor</span>
+                            <span><i class="fas fa-robot"></i> AI Magic</span>
+                        </div>
+                        <button class="btn btn-outline" style="width: 100%; padding: 0.8rem;" onclick="startChat('Tell me about Pixel 8 Pro')">Review Details</button>
+                    </div>
+                </div>
+                <!-- Phone Card 3 -->
+                <div class="phone-card">
+                    <div class="phone-img"><i class="fas fa-mobile-screen-button"></i></div>
+                    <div class="phone-info">
+                        <span class="phone-tag">All-rounder</span>
+                        <h4>Samsung S24 Ultra</h4>
+                        <div class="specs">
+                            <span><i class="fas fa-pen-nib"></i> S-Pen</span>
+                            <span><i class="fas fa-expand"></i> 6.8" OLED</span>
+                        </div>
+                        <button class="btn btn-outline" style="width: 100%; padding: 0.8rem;" onclick="startChat('Tell me about Samsung S24 Ultra')">Review Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-logo">PhoneBot AI</div>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="copyright">&copy; 2024 PhoneBot AI. All rights reserved. Powered by Dialogflow Messenger.</p>
+    </footer>
+
+    <!-- Dialogflow Messenger -->
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+    <df-messenger
+        intent="WELCOME"
+        chat-title="AIMOBILERECOMMDATION"
+        agent-id="0558b970-1293-41d9-9c3d-45d1010651d9"
+        language-code="en"
+    ></df-messenger>
+
+    <script>
+        // Custom interaction functions
+        function openChat() {
+            const messenger = document.querySelector('df-messenger');
+            if (messenger) {
+                // Dispatch event to open messenger
+                const event = new CustomEvent('df-messenger-open');
+                window.dispatchEvent(event);
+            }
+        }
+
+        function startChat(query) {
+            const messenger = document.querySelector('df-messenger');
+            if (messenger) {
+                // Ensure it's open first
+                openChat();
+                
+                // Wait for the messenger to be ready to receive text
+                setTimeout(() => {
+                    // Try to send query if the API supports it
+                    if (messenger.renderCustomText) {
+                        messenger.renderCustomText(query);
+                    } else {
+                        // For older versions or if renderCustomText isn't available
+                        // We just open the chat and let the user see the welcome intent
+                        console.log('Sending query fallback:', query);
+                    }
+                }, 600);
+            }
+        }
+
+        window.addEventListener('dfMessengerLoaded', function (event) {
+            console.log('PhoneBot AI Messenger is online.');
+        });
+    </script>
+</body>
+</html>
