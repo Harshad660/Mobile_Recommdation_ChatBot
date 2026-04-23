@@ -10,9 +10,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chat Widget CSS -->
+    <link rel="stylesheet" href="style.css">
 
     <style>
         :root {
@@ -112,6 +116,7 @@
             color: white !important;
             font-weight: 600;
             box-shadow: 0 4px 15px var(--primary-glow);
+            cursor: pointer;
         }
 
         /* Hero Section */
@@ -353,28 +358,6 @@
             margin-bottom: 1.5rem;
         }
 
-        /* Dialogflow Styling */
-        df-messenger {
-            --df-messenger-btn-floating-icon-color: #ffffff;
-            --df-messenger-button-titlebar-color: #0f172a;
-            --df-messenger-button-titlebar-font-color: #ffffff;
-            --df-messenger-chat-background-color: #0f172a;
-            --df-messenger-font-color: #f8fafc;
-            --df-messenger-user-message: #3b82f6;
-            --df-messenger-bot-message: #1e293b;
-            --df-messenger-input-box-color: #1e293b;
-            --df-messenger-input-placeholder-font-color: #94a3b8;
-            --df-messenger-font-family: 'Plus Jakarta Sans', sans-serif;
-            --df-messenger-chat-border-radius: 20px;
-            --df-messenger-primary-color: #3b82f6;
-            --df-messenger-chat-window-height: 500px;
-            --df-messenger-chat-window-width: 370px;
-        }
-
-        df-messenger-chat-bubble {
-            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-        }
-
         /* Footer */
         footer {
             padding: 5rem 8% 2rem;
@@ -448,8 +431,8 @@
             <a href="#">Home</a>
             <a href="#features">How it Works</a>
             <a href="#trending">Top Picks</a>
-            <a href="https://github.com/yourusername/chatbot" target="_blank">Docs</a>
-            <a href="#" class="nav-cta" onclick="openChat()">Try AI Chat</a>
+            <a href="https://github.com/Harshad660/Mobile_Recommdation_ChatBot" target="_blank">Docs</a>
+            <a class="nav-cta" onclick="openChat()">Try AI Chat</a>
         </div>
     </nav>
 
@@ -579,52 +562,104 @@
             <a href="#"><i class="fab fa-github"></i></a>
             <a href="#"><i class="fab fa-instagram"></i></a>
         </div>
-        <p class="copyright">&copy; 2024 PhoneBot AI. All rights reserved. Powered by Dialogflow Messenger.</p>
+        <p class="copyright">&copy; 2024 PhoneBot AI. All rights reserved.</p>
     </footer>
 
-    <!-- Dialogflow Messenger -->
-    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
-    <df-messenger
-        intent="WELCOME"
-        chat-title="AIMOBILERECOMMDATION"
-        agent-id="0558b970-1293-41d9-9c3d-45d1010651d9"
-        language-code="en"
-    ></df-messenger>
+    <!-- Floating Action Button for Chat -->
+    <button id="chat-fab" class="chat-fab" onclick="openChat()">
+        <i class="fas fa-comment-dots"></i>
+    </button>
 
+    <!-- Chat Widget Modal -->
+    <div id="chat-widget" class="chat-widget hidden">
+        <div class="app-container">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <div class="bot-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <h1>AI Assistant</h1>
+                        <span class="status"><span class="dot"></span> Online</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="theme-toggle" class="icon-btn" title="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="clear-chat" class="icon-btn" title="Clear Chat History">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button id="close-chat" class="icon-btn" title="Close Chat" onclick="closeChat()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Area -->
+            <main class="chat-container" id="chat-container">
+                <!-- Messages will be injected here dynamically -->
+            </main>
+
+            <!-- Typing Indicator Container -->
+            <div class="typing-container hidden" id="typing-container">
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+
+            <!-- Quick Replies -->
+            <div class="quick-replies-container hidden" id="quick-replies-container">
+                <!-- Quick replies injected here -->
+            </div>
+
+            <!-- Input Area -->
+            <footer class="input-container">
+                <form id="chat-form" class="input-wrapper">
+                    <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off">
+                    <button type="submit" id="send-btn" class="send-btn" title="Send Message">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
     <script>
-        // Custom interaction functions
         function openChat() {
-            const messenger = document.querySelector('df-messenger');
-            if (messenger) {
-                // Dispatch event to open messenger
-                const event = new CustomEvent('df-messenger-open');
-                window.dispatchEvent(event);
-            }
+            const chatWidget = document.getElementById('chat-widget');
+            chatWidget.classList.remove('hidden');
+            chatWidget.classList.add('visible');
         }
-
+        function closeChat() {
+            const chatWidget = document.getElementById('chat-widget');
+            chatWidget.classList.remove('visible');
+            setTimeout(() => {
+                chatWidget.classList.add('hidden');
+            }, 300);
+        }
         function startChat(query) {
-            const messenger = document.querySelector('df-messenger');
-            if (messenger) {
-                // Ensure it's open first
-                openChat();
-                
-                // Wait for the messenger to be ready to receive text
-                setTimeout(() => {
-                    // Try to send query if the API supports it
-                    if (messenger.renderCustomText) {
-                        messenger.renderCustomText(query);
-                    } else {
-                        // For older versions or if renderCustomText isn't available
-                        // We just open the chat and let the user see the welcome intent
-                        console.log('Sending query fallback:', query);
-                    }
-                }, 600);
-            }
+            openChat();
+            // Wait for chat to open, then programmatically submit the query
+            setTimeout(() => {
+                const input = document.getElementById('user-input');
+                const form = document.getElementById('chat-form');
+                if (input && form) {
+                    input.value = query;
+                    // Find the send button and click it to trigger submit via event listener inside script.js
+                    const submitEvent = new Event('submit', {
+                        bubbles: true,
+                        cancelable: true,
+                    });
+                    form.dispatchEvent(submitEvent);
+                }
+            }, 500);
         }
-
-        window.addEventListener('dfMessengerLoaded', function (event) {
-            console.log('PhoneBot AI Messenger is online.');
-        });
     </script>
 </body>
 </html>
